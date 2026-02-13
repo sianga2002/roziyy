@@ -1,0 +1,20 @@
+FROM node:18
+#specifes the code base which is nodeversion 18
+
+WORKDIR /app
+#create a folder inside the container and name it /app
+
+COPY package.json .
+#copy all dependencies from packeges.json to te container
+
+RUN npm install
+#run mpm install from the packages.json to the container
+
+COPY server.js .
+#copy the app source code from the computer to the container
+
+EXPOSE 6000
+#document the port number which is used by the node app
+
+CMD ["npm","start"]
+#running the application
